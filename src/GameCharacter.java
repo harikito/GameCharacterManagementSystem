@@ -36,6 +36,29 @@ public class GameCharacter {
             maxHealth = value;
         }
     }
+    private boolean isValidAmount(int amount) {
+        return amount > 0;
+    }
 
-    // TODO: Ерасыл 1 - isValidAmount, heal, takeDamage, toString
+    public void heal(int amount) {
+        if (isValidAmount(amount)) {
+            health += Math.min(amount, maxHealth - health);
+        }
+    }
+
+    public void takeDamage(int amount) {
+        if (isValidAmount(amount)) {
+            health = Math.max(0, health - amount);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "GameCharacter{" +
+                "characterId=" + characterId +
+                ", characterName='" + characterName + '\'' +
+                ", health=" + health +
+                ", maxHealth=" + maxHealth +
+                '}';
+    }
 }
