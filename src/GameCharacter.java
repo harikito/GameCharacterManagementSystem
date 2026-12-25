@@ -40,16 +40,19 @@ public class GameCharacter {
         return amount > 0;
     }
 
-    public void heal(int amount) {
-        if (isValidAmount(amount)) {
-            health += Math.min(amount, maxHealth - health);
+    public boolean heal(int amount){
+        if (health == 0 || !isValidAmount(amount)
+        || amount > maxHealth - health){
+            return false;
         }
+        health += amount;
+        return true;
     }
 
-    public void takeDamage(int amount) {
-        if (isValidAmount(amount)) {
-            health = Math.max(0, health - amount);
-        }
+    public boolean takeDamage(int amount){
+        if (health == 0 || !isValidAmount(amount)) {return false;}
+        health = Math.max(0, health-amount);
+        return true;
     }
 
     @Override

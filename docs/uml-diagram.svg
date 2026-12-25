@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="880" viewBox="0 0 1100 880" role="img" aria-labelledby="title desc">
+  <title id="title">Game Character Management System — UML Class Diagram</title>
+  <desc id="desc">Main depends on GameCharacter. The diagram lists fields, constructors and methods. Underlined members are static.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#334155" stroke-width="2"/>
+    </marker>
+    <style>
+      .title { font: 700 26px Arial, sans-serif; fill: #0f172a; }
+      .name { font: 700 21px Arial, sans-serif; fill: #0f172a; }
+      .member { font: 16px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .note { font: 16px Arial, sans-serif; fill: #475569; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .divider { stroke: #334155; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1100" height="880" fill="white"/>
+  <text x="550" y="47" text-anchor="middle" class="title">Game Character Management System</text>
+  <text x="550" y="76" text-anchor="middle" class="note">UML Class Diagram</text>
+
+  <rect x="235" y="112" width="630" height="133" rx="2" class="box"/>
+  <path d="M235 157 H865 M235 175 H865" class="divider"/>
+  <text x="550" y="142" text-anchor="middle" class="name">Main</text>
+  <g class="member" text-decoration="underline">
+    <text x="252" y="201">+ main(args: String[]): void</text>
+    <text x="252" y="228">- readInt(scanner: Scanner, prompt: String): int</text>
+  </g>
+
+  <path d="M550 245 V333" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+  <text x="568" y="294" class="note">creates and uses</text>
+
+  <rect x="200" y="335" width="700" height="460" rx="2" class="box"/>
+  <path d="M200 381 H900 M200 527 H900" class="divider"/>
+  <text x="550" y="365" text-anchor="middle" class="name">GameCharacter</text>
+  <g class="member">
+    <text x="217" y="406">- characterId: int</text>
+    <text x="217" y="432">- characterName: String</text>
+    <text x="217" y="458">- health: int</text>
+    <text x="217" y="484">- maxHealth: int</text>
+    <text x="217" y="510" text-decoration="underline">- idGenerator: int = 1</text>
+    <text x="217" y="550">+ GameCharacter()</text>
+    <text x="217" y="571">+ GameCharacter(characterName: String, health: int, maxHealth: int)</text>
+    <text x="217" y="592">+ getCharacterId(): int</text>
+    <text x="217" y="613">+ getCharacterName(): String</text>
+    <text x="217" y="634">+ getHealth(): int</text>
+    <text x="217" y="655">+ getMaxHealth(): int</text>
+    <text x="217" y="676">+ setCharacterName(value: String): void</text>
+    <text x="217" y="697">+ setMaxHealth(value: int): void</text>
+    <text x="217" y="718">- isValidAmount(amount: int): boolean</text>
+    <text x="217" y="739">+ heal(amount: int): boolean</text>
+    <text x="217" y="760">+ takeDamage(amount: int): boolean</text>
+    <text x="217" y="781">+ toString(): String</text>
+  </g>
+  <text x="550" y="837" text-anchor="middle" class="note">+ public    |    - private    |    Underlined members are static</text>
+</svg>

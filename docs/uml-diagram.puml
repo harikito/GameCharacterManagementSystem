@@ -1,0 +1,36 @@
+@startuml
+skinparam classBackgroundColor #F8FAFC
+skinparam classBorderColor #334155
+
+class Main {
+    {static} +main(args: String[]): void
+    {static} -readInt(scanner: Scanner, prompt: String): int
+}
+
+class GameCharacter {
+    -characterId: int
+    -characterName: String
+    -health: int
+    -maxHealth: int
+    {static} -idGenerator: int = 1
+    --
+    +GameCharacter()
+    +GameCharacter(characterName: String, health: int, maxHealth: int)
+    +getCharacterId(): int
+    +getCharacterName(): String
+    +getHealth(): int
+    +getMaxHealth(): int
+    +setCharacterName(value: String): void
+    +setMaxHealth(value: int): void
+    -isValidAmount(amount: int): boolean
+    +heal(amount: int): boolean
+    +takeDamage(amount: int): boolean
+    +toString(): String
+}
+
+Main ..> GameCharacter : creates and uses
+legend bottom
+    + public    - private
+    Underlined members are static.
+endlegend
+@enduml
